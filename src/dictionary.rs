@@ -8,27 +8,28 @@ use crate::error::{Error, Result};
 
 use reader::{gnu_fdl, pronunciation, wiki};
 use writer::kindle;
+use writer::stardict;
 
 use crate::cli_config::CliConfig;
 use crate::dictionary::language::LanguageProcessor;
 
 pub struct Dictionary {
-    source_language: String,
-    target_language: String,
-    title: String,
-    author: String,
+    pub source_language: String,
+    pub target_language: String,
+    pub title: String,
+    pub author: String,
 
-    terms: HashMap<String, Term>,
+    pub terms: HashMap<String, Term>,
     language_processor: Option<Box<dyn LanguageProcessor>>,
 }
 
 
 #[derive(Debug)]
 pub struct Term {
-    headword: String,
-    inflections: HashSet<String>,
-    pronunciations: HashMap<String, PronunciationType>,
-    classes: HashMap<WordClass, MeaningType>,
+    pub headword: String,
+    pub inflections: HashSet<String>,
+    pub pronunciations: HashMap<String, PronunciationType>,
+    pub classes: HashMap<WordClass, MeaningType>,
 }
 
 type PronunciationType = Vec<String>;
@@ -50,9 +51,9 @@ pub enum WordClass {
 
 #[derive(Debug)]
 pub struct Meaning {
-    order: usize,
-    description: String,
-    translations: TranslationType,
+    pub order: usize,
+    pub description: String,
+    pub translations: TranslationType,
 }
 
 type TranslationType = HashSet<String>;
@@ -204,6 +205,10 @@ impl Dictionary {
 
     pub fn to_kindle(&self, output_path: &str, force: bool) -> Result<()> {
         kindle::to_kindle(self, output_path, force)
+    }
+
+    pub fn to_stardict(&self, output_path: &str, force: bool) -> Result<()> {
+        stardict::to_stardict(self, output_path, force)
     }
 
     pub fn word_to_key(word: &str) -> String {

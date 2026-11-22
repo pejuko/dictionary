@@ -36,7 +36,7 @@ fn run() -> error::Result<()> {
 
     println!("{:#?}", &config);
 
-    if config.query.is_none() && config.output_path.is_none() {
+    if config.query.is_none() && config.output_path.is_none() && config.stardict_output_path.is_none() && config.stardict_reverse_output_path.is_none() {
         return Err(Error::MissingQueryOrOutput);
     }
 
@@ -59,6 +59,19 @@ fn run() -> error::Result<()> {
             let reversed_dict = dict.reverse(reverse_title);
             println!("Records in reversed dictionary: {}", reversed_dict.len());
             reversed_dict.to_kindle(reverse_output_path, config.force)?;
+        } else {
+            return Err(Error::MissingReverseTitle);
+        }
+    }
+
+    if let Some(stardict_output_path) = &config.stardict_output_path {
+        dict.to_stardict(stardict_output_path, config.force)?;
+    }
+
+    if let Some(stardict_reverse_output_path) = &config.stardict_reverse_output_path {
+        if let Some(reverse_title) = &config.reverse_title {
+            let reversed_dict = dict.reverse(reverse_title);
+            reversed_dict.to_stardict(stardict_reverse_output_path, config.force)?;
         } else {
             return Err(Error::MissingReverseTitle);
         }

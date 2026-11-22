@@ -19,3 +19,15 @@ if [ -z "$KINDLEGEN" ]; then
     echo "Can not find kindle gen."
     exit 1
 fi
+
+GZIP=$(which gzip)
+if [ -z "$GZIP" ]; then
+    echo "Can not find gzip."
+    exit 2
+fi
+
+DICTZIP=$(which dictzip)
+if [ -z "$DICTZIP" ]; then
+    echo "Can not find dictzip."
+    exit 3
+fi

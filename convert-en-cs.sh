@@ -16,10 +16,12 @@ if [ -z "$TIMESTAMP" ]; then
 fi
 
 DIR="data/kindle-en-cs"
+SDIR="data/stardict-en-cs"
 
 cargo run --release --\
     -i data/en-cs.txt \
     -o $DIR \
+    -so $SDIR \
     -f \
     -p US:data/en_US.txt -p UK:data/en_UK.txt \
     -w data/enwiktionary-$TIMESTAMP-pages-articles.xml.bz2 -wp Czech \
@@ -27,5 +29,10 @@ cargo run --release --\
     -sl en \
     -tl cs \
     -a pejuko \
-    && \
+&& \
+    $GZIP -9 "$SDIR/en-cs.idx" \
+&& \
+    $DICTZIP "$SDIR/en-cs.dict" \
+&& \
     wine "$KINDLEGEN" -c1 -gen_ff_mobi7 -dont_append_source $DIR/content.opf
+

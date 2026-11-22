@@ -20,6 +20,8 @@ pub struct CliConfig {
     pub default_mode: bool,
     pub reverse_output_path: Option<String>,
     pub reverse_title: Option<String>,
+    pub stardict_output_path: Option<String>,
+    pub stardict_reverse_output_path: Option<String>,
 }
 
 impl CliConfig {
@@ -40,6 +42,8 @@ impl CliConfig {
             default_mode: false,
             reverse_output_path: None,
             reverse_title: None,
+            stardict_output_path: None,
+            stardict_reverse_output_path: None,
         }
     }
 
@@ -57,6 +61,8 @@ impl CliConfig {
                 "-i" => config.input_file_path = Some(Self::get_file_name("-i", args.next())?),
                 "-o" => config.output_path = Some(Self::get_param_value("-o", args.next())?),
                 "-ro" => config.reverse_output_path = Some(Self::get_param_value("-ro", args.next())?),
+                "-so" => config.stardict_output_path = Some(Self::get_param_value("-so", args.next())?),
+                "-sro" => config.stardict_reverse_output_path = Some(Self::get_param_value("-sro", args.next())?),
                 "-w" => config.wiki_file_path = Some(Self::get_param_value("-w", args.next())?),
                 "-s" => config.query = Some(Self::get_param_value("-s", args.next())?),
                 "-wp" => config.wiki_prefix = Some(Self::get_param_value("-wp", args.next())?),
@@ -134,6 +140,10 @@ Dictionary parameters:
     -o      Output directory
 
     -ro      Output directory for reversed dictionary
+
+    -so      Output directory for StarDict dictionary
+
+    -sro      Output directory for reversed StarDict dictionary
 
     -s      Search given word in builded dictionary.
 
