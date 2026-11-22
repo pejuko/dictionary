@@ -113,9 +113,9 @@ impl Dictionary {
             self.author.as_str(),
         );
 
-        for (_headword_key, term) in self.terms.iter() {
+        for term in self.terms.values() {
             for (word_class, meanings) in term.classes.iter() {
-                for (_, meaning) in meanings.iter() {
+                for meaning in meanings.values() {
                     for translation in meaning.translations.iter() {
                         let mut m = Meaning::new(meaning.description.as_str());
                         m.add_translation(&term.headword);

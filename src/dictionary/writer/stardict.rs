@@ -83,7 +83,7 @@ fn format_term_as_pango(term: &Term) -> String {
         // Write meanings as ordered list
         out.push_str("<ol>");
         let mut values: Vec<&Meaning> = meanings.values().collect();
-        values.sort_by(|a, b| a.order.cmp(&b.order));
+        values.sort_by_key(|a| a.order);
         for meaning in values {
             if meaning.description.is_empty() {
                 continue;
@@ -223,12 +223,13 @@ pub fn to_stardict(dict: &Dictionary, output_path: &str, force: bool) -> Result<
          idxfilesize={}\n\
          sametypesequence=h\n\
          author={}\n\
-         description={}\n",
+         description={}-{} dictionary\n",
         dict.title,
         index_entries.len(),
         idx_file_size,
         dict.author,
-        format!("{}-{} dictionary", dict.source_language, dict.target_language)
+        dict.source_language,
+        dict.target_language
     );
     fs::write(&ifo_file_path, ifo_content)?;
 

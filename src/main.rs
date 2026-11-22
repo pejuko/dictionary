@@ -34,7 +34,7 @@ fn run() -> error::Result<()> {
         return Ok(());
     }
 
-    println!("{:#?}", &config);
+    println!("{:#?}", config);
 
     if config.query.is_none() && config.output_path.is_none() && config.stardict_output_path.is_none() && config.stardict_reverse_output_path.is_none() {
         return Err(Error::MissingQueryOrOutput);

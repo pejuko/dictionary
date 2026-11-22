@@ -146,7 +146,7 @@ fn format_meanings(out_str: &mut String, meanings: &MeaningType) {
 
     out_str.push_str("<ol>\n");
     let mut values = meanings.values().collect::<Vec<_>>();
-    values.sort_by(|a, b| a.order.cmp(&b.order));
+    values.sort_by_key(|a| a.order);
     for meaning in values {
         if meaning.description.is_empty() {
             continue;

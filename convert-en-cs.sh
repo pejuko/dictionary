@@ -30,9 +30,9 @@ cargo run --release --\
     -tl cs \
     -a pejuko \
 && \
-    $GZIP -9 "$SDIR/en-cs.idx" \
+    $GZIP -f -9 "$SDIR/en-cs.idx" \
 && \
-    $DICTZIP "$SDIR/en-cs.dict" \
+    $DICTZIP -f "$SDIR/en-cs.dict" \
 && \
     wine "$KINDLEGEN" -c1 -gen_ff_mobi7 -dont_append_source $DIR/content.opf
 
